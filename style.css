@@ -1,0 +1,226 @@
+/* Configurações Gerais / Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --azul-ciano: #00b4d8;
+    --azul-bebe: #90e0ef;
+    --azul-escuro: #03045e; /* Para melhor contraste de leitura */
+    --branco: #ffffff;
+    --preto: #111111;
+    --cinza-claro: #f8f9fa;
+}
+
+body {
+    background-color: var(--branco);
+    color: var(--preto);
+    line-height: 1.6;
+}
+
+.interface {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4%;
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--branco);
+    padding: 20px 0;
+    border-bottom: 3px solid var(--azul-ciano);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .interface {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    color: var(--preto);
+    font-size: 1.8rem;
+}
+
+.logo h1 span {
+    color: var(--azul-ciano);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--preto);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--azul-ciano);
+}
+
+/* Banner Principal */
+.banner {
+    background: linear-gradient(135deg, var(--azul-bebe), var(--azul-ciano));
+    padding: 80px 0;
+    text-align: center;
+    border-bottom: 5px solid var(--preto);
+}
+
+.texto-banner h2 {
+    font-size: 2.5rem;
+    color: var(--preto);
+    margin-bottom: 15px;
+}
+
+.texto-banner p {
+    font-size: 1.2rem;
+    color: var(--preto);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Seções de Texto */
+section {
+    padding: 60px 0;
+}
+
+section h2 {
+    font-size: 2rem;
+    color: var(--azul-escuro);
+    margin-bottom: 20px;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--azul-ciano);
+    margin-top: 8px;
+}
+
+.sobre {
+    background-color: var(--branco);
+}
+
+.conteudo-duplo {
+    background-color: var(--cinza-claro);
+    border-top: 1px solid var(--azul-bebe);
+    border-bottom: 1px solid var(--azul-bebe);
+}
+
+.grid-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* Seção de Botões Interativos (Accordion) */
+.areas-atuacao {
+    background-color: var(--branco);
+}
+
+.subtitulo {
+    margin-bottom: 30px;
+    font-style: italic;
+    color: #555;
+}
+
+.botoes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.aba-item {
+    border: 2px solid var(--azul-ciano);
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--branco);
+}
+
+/* Esconde o checkbox real */
+.aba-input {
+    display: none;
+}
+
+/* Transforma a label em um botão clicável */
+.aba-botao {
+    display: block;
+    padding: 15px 20px;
+    background-color: var(--azul-bebe);
+    color: var(--preto);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    user-select: none;
+}
+
+.aba-botao:hover {
+    background-color: var(--azul-ciano);
+    color: var(--branco);
+}
+
+/* Conteúdo escondido por padrão */
+.aba-conteudo {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.3s ease;
+    background-color: var(--branco);
+    padding: 0 20px;
+}
+
+.aba-conteudo p {
+    padding: 15px 0;
+    color: var(--preto);
+}
+
+/* Quando o botão (checkbox) for clicado/ativado */
+.aba-input:checked ~ .aba-conteudo {
+    max-height: 200px; /* Altura máxima para animação de abertura */
+    border-top: 1px solid var(--azul-bebe);
+}
+
+.aba-input:checked ~ .aba-botao {
+    background-color: var(--preto);
+    color: var(--branco);
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--preto);
+    color: var(--branco);
+    text-align: center;
+    padding: 30px 0;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--azul-ciano);
+}
+
+/* Responsividade Básica para Celulares */
+@media (max-width: 768px) {
+    header .interface {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .grid-duplo {
+        grid-template-columns: 1fr;
+    }
+    .texto-banner h2 {
+        font-size: 1.8rem;
+    }
+}
